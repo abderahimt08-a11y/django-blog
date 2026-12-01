@@ -20,4 +20,19 @@ class Post(models.Model):
     def __str__(self):
         return self.title
 
+class Voetbalspelers(models.Model):
+    naam = models.CharField(max_length=200)
+    actuele_voetbalclub = models.CharField(max_length=200)
+    auteur = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE
+    )
+    datum_van_invoer = models.DateTimeField(default=timezone.now)
+    datum_laatste_aanpassing = models.DateTimeField(auto_now=True)
+
+    def publish(self):
+        self.save()
+
+    def __str__(self):
+        return self.naam
 # Create your models here.
